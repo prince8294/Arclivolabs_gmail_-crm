@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/entry?__route=/"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/api/entry?__route=/:path*"
+    }
+  ]
+}
