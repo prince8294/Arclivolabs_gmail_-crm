@@ -5,7 +5,7 @@ import { dataStore } from '../lib/store.mjs';
 import { gateway, PRIVATE_HOME as HOME, CUSTOM_HOME } from '../lib/gateway.mjs';
 const approvedHomes=[HOME,CUSTOM_HOME];
 const effectiveDbUri=()=>process.env.MAILCRM_MONGODB_URI || process.env.MONGODB_URI;
-const safePaths=/^(?:\/|\/setup(?:\.js)?|\/dashboard\.(?:css|js)|\/brand\.png|\/auth\/google\/(?:start|return)|\/api\/(?:state|overview|sync|thread|configure|lead|stop|suggest|reply|campaign\/(?:create|run|detail|refresh|thread)))$/;
+const safePaths=/^(?:\/|\/setup(?:\.js)?|\/dashboard\.(?:css|js)|\/brand\.png|\/auth\/google\/(?:start|return)|\/api\/(?:state|overview|sync|thread|configure|lead|stop|suggest|reply|campaign\/(?:create|run|detail|refresh|thread)|decisions(?:\/review)?))$/;
 const unavailable = (res,status,text)=>{res.setHeader("Cache-Control","private, no-store");return res.status(status).json({error:text})};
 export default async function handler(req,res){
  const siteHost=String(req.headers.host||"").toLowerCase();
