@@ -19,11 +19,12 @@ export default async function handler(req,res){
  const route=url.searchParams.get("__route");
  if(url.pathname==="/api/entry"&&route!==null)url.pathname=route.startsWith("/")?route:"/"+route;
  url.searchParams.delete("__route");
- if(url.pathname==="/api/worker/tick"){
+ if(["/api/worker/tick","/api/worker/pulse"].includes(url.pathname)){
+  const pulse=url.pathname.endsWith("/pulse");
   if(url.origin!==CUSTOM_HOME||req.method!=="POST")return unavailable(res,404,"Page not found.");
   const identity=await verifyWorker(req.headers.authorization);
-  if(!identity)return unavailable(res,401,"Worker authentication required.");
-  try{const DB=await dataStore(effectiveDbUri());await runWorker(runtime(DB),identity,owner);res.setHeader("Cache-Control","private, no-store");return res.status(204).end();}
+  if(!identity||pulse&&identity.event!=="push")return unavailable(res,401,"Worker authentication required.");
+  try{const DB=await dataStore(effectiveDbUri());const result=await runWorker(runtime(DB),{...identity,pulse},owner);res.setHeader("Cache-Control","private, no-store");if(result?.waiting)return res.status(425).end();return res.status(204).end();}
   catch{return unavailable(res,503,"Worker could not complete the cycle.");}
  }
  if(url.origin===CUSTOM_HOME||url.pathname.startsWith("/auth/workspace/")){

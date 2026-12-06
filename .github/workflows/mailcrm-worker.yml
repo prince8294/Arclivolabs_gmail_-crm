@@ -15,7 +15,7 @@ concurrency:
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - name: Check private Mail CRM
         shell: bash
@@ -25,8 +25,10 @@ jobs:
           echo "::add-mask::$token"
           endpoint=https://mailcrm.arclivolabs.com/api/worker/tick
           if [ "$GITHUB_EVENT_NAME" = push ]; then
-            for try in 1 2 3 4 5 6 7 8; do
-              if curl --silent --show-error --fail --max-time 12 --output /dev/null --request POST --header "Authorization: Bearer $token" "$endpoint"; then exit 0; fi
+            endpoint=https://mailcrm.arclivolabs.com/api/worker/pulse
+            for try in $(seq 1 28); do
+              code="$(curl --silent --max-time 80 --output /dev/null --write-out "%{http_code}" --request POST --header "Authorization: Bearer $token" "$endpoint" || true)"
+              if [ "$code" = 204 ]; then exit 0; fi
               sleep 8
             done
             exit 1
