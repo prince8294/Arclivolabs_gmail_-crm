@@ -24,6 +24,7 @@ jobs:
           token="$(curl --silent --show-error --fail --max-time 10 --header "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=urn%3Aarclivolabs%3Amailcrm%3Aworker" | jq -er .value)"
           echo "::add-mask::$token"
           endpoint=https://mailcrm.arclivolabs.com/api/worker/tick
+          # A push can release only a previously approved Outbox job bound to this exact commit.
           if [ "$GITHUB_EVENT_NAME" = push ]; then
             endpoint=https://mailcrm.arclivolabs.com/api/worker/pulse
             for try in $(seq 1 28); do
