@@ -1,6 +1,6 @@
 name: Mail CRM worker
 on:
-  workflow_dispatch:
+  workflow_dispatch: # Reply scan only; never claims Outbox
   push:
     branches: [main]
     paths: ['.github/workflows/mailcrm-worker.yml', 'lib/worker.mjs']
