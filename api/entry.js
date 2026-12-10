@@ -8,7 +8,7 @@ const approvedHomes=[HOME,CUSTOM_HOME];
 const effectiveDbUri=()=>process.env.MAILCRM_MONGODB_URI || process.env.MONGODB_URI;
 const owner="arclivolabs-private-workspace";
 const runtime=(DB,signout=false)=>({DB,CRM_CONFIG_KEY:process.env.CRM_CONFIG_KEY,GMAIL_REDIRECT_ORIGIN:HOME,CRM_SIGNOUT:signout,GOOGLE_CLIENT_ID:process.env.GOOGLE_CLIENT_ID,GOOGLE_CLIENT_SECRET:process.env.GOOGLE_CLIENT_SECRET,OPENAI_API_KEY:process.env.OPENAI_API_KEY,OPENAI_MODEL:process.env.OPENAI_MODEL,GROQ_API_KEY:process.env.GROQ_API_KEY,CRM_GROQ_PRIVACY_APPROVED:process.env.CRM_GROQ_PRIVACY_APPROVED,CRM_AGENCY_KNOWLEDGE:process.env.CRM_AGENCY_KNOWLEDGE});
-const safePaths=/^(?:\/|\/setup(?:\.js)?|\/dashboard\.(?:css|js)|\/brand\.png|\/auth\/google\/(?:start|return)|\/api\/(?:state|overview|sync|thread|mail\/(?:messages|thread)|influencer\/(?:overview|replies|contacts|draft)|configure|lead|stop|suggest|reply|campaign\/(?:create|run|detail|refresh|thread|stage)|decisions(?:\/review)?|outbox(?:\/(?:save|discard|queue|cancel))?))$/;
+const safePaths=/^(?:\/|\/setup(?:\.js)?|\/dashboard\.(?:css|js)|\/brand\.png|\/auth\/google\/(?:start|return)|\/api\/(?:state|overview|sync|thread|mail\/(?:messages|thread)|influencer\/(?:overview|replies|contacts|draft|chat|ai-settings)|configure|lead|stop|suggest|reply|campaign\/(?:create|run|detail|refresh|thread|stage)|decisions(?:\/review)?|outbox(?:\/(?:save|discard|queue|cancel))?))$/;
 const unavailable = (res,status,text)=>{res.setHeader("Cache-Control","private, no-store");return res.status(status).json({error:text})};
 export default async function handler(req,res){
  const siteHost=String(req.headers.host||"").toLowerCase();
