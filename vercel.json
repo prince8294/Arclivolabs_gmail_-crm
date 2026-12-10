@@ -8,6 +8,5 @@
       "source": "/:path*",
       "destination": "/api/entry?__route=/:path*"
     }
-  ],
-  "buildCommand": "node scripts/groq-smoke.mjs"
+  ]
 }
